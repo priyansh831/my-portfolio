@@ -3,163 +3,334 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    
+    <title>Priyansh Garg | Portfolio</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     
-    <div id="tsparticles"></div>
+    <header class="navbar">
+        <h2 class="name">Priyansh Garg</h2>
+        <nav>
+            <ul>
+                <li class="items"><a href="#home">Home</a></li>
+                <li class="items"><a href="#services">Services</a></li>
+                <li class="items"><a href="#skills">Skills</a></li>
+                <li class="items"><a href="#projects">Projects</a></li>
+                <li class="items"><a href="#achievements">Achievements</a></li>
+                <li class="items"><a href="#course-certs">Courses</a></li>
+                <li class="items"><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
     
-    <nav class="navbar">
-        <h2 class="name">Priyansh garg</h2>
-        <ul>
-            <li class="items"><a href="#home">Home</a></li>
-            <li class="items"><a href="#services">Services</a></li>
-            <li class="items"><a href="#skills">Skills</a></li>
-            <li class="items"><a href="#projects">Projects</a></li>
-            <li class="items"><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-    
-    <div id="home" class="divi top-spacer"> 
+    <section id="home" class="divi top-spacer"> 
         <div class="div1">
-            <img class="image" src="image/myphoto.jpeg" alt="Priyansh's Photo">
+            <img class="image" src="image/myphoto.jpeg" alt="Priyansh Garg's Photo">
         </div>
-        <div class="div2" >
-            <h1 class="text1">Hey, I'm <strong class =" stron">Priyansh Garg</strong> </h1>
+        <div class="div2">
+            <h1 class="text1">Hey, I'm <strong class="stron">Priyansh Garg</strong></h1>
             <div class="hero-text">
-                <h2 class="text2">Aspiring <strong class =" typing-text"></strong></h2>
+                <h2 class="text2">Aspiring <strong class="typing-text"></strong></h2>
             </div>
-            <p class="text3" >I'm a Computer Science student passionate about<br>building modern and
-                user-friendly web applications.<br>Skilled in <strong>Java , JavaScript , HTML, CSS, MySQL and<br>
-                DSA</strong>.I enjoy solving problems and creating projects that make an impact.</p>
+            <p class="text3">
+                I'm a Computer Science student passionate about building modern and<br>
+                user-friendly web applications. Skilled in <strong>Java, JavaScript, HTML, CSS, MySQL, and<br>
+                DSA</strong>. I enjoy solving problems and creating projects that make an impact.
+            </p>
 
             <div class="social-links">
-                <a href="https://www.linkedin.com/in/priyansh-garg-56aba5294/" target="_blank">
+                <a href="https://www.linkedin.com/in/priyansh-garg-56aba5294/" target="_blank" aria-label="LinkedIn">
                     <i class="fab fa-linkedin-in"></i>
                 </a>
-
-                <a href="https://github.com/priyansh831" target="_blank">
+                <a href="https://github.com/priyansh831" target="_blank" aria-label="GitHub">
                     <i class="fab fa-github"></i>
+                </a>
+                <a href="https://leetcode.com/u/priyansh831/" target="_blank" aria-label="LeetCode" class="leetcode-link">
+                    <i class="fa-solid fa-code"></i>
                 </a>
             </div>
         </div>
-    </div>
+    </section>
 
-    <div id="services" class="services">
+    <section id="services" class="services">
         <h1 class="heading">SERVICES OFFERED</h1>
         <div class="block">
             <div class="block1">
-                <i class="fa-solid fa-code"></i> <h3>Web Development</h3>
-                <p>Building responsive and highly performant user interfaces...</p>
+                <i class="fa-solid fa-code icon-frontend"></i> 
+                <h3>Frontend Development</h3>
+                <p>Crafting responsive, high-performance user interfaces using <strong>React, JavaScript, and modern CSS</strong> architectures. Specialized in building seamless client-side logic, real-time dashboard analytics, and clean typography layouts.</p>
             </div>
 
             <div class="block2">
-                <i class="fa-solid fa-database"></i> 
-                <h3>Backend & Databases</h3>
-                <p>Experience with Java, Spring Boot, and MySQL...</p>
+                <i class="fa-solid fa-database icon-backend"></i> 
+                <h3>Backend & Database Architecture</h3>
+                <p>Designing secure APIs and managing structured data using <strong>Node.js, Express, Java, and SQL/MongoDB</strong> ecosystems. Experienced in building application flows with a focus on data privacy, secure routing, and robust state orchestration.</p>
             </div>
 
             <div class="block3">
-                <i class="fa-solid fa-puzzle-piece"></i> 
-                <h3>DSA & Problem Solving</h3>
-                <p>A strong foundation in Data Structures and Algorithms...</p>
+                <i class="fa-solid fa-puzzle-piece icon-logic"></i> 
+                <h3>Problem Solving & Logic</h3>
+                <p>Applying advanced <strong>Data Structures and Algorithms (DSA)</strong> to solve complex computational problems. Strong core foundations in algorithmic efficiency, complexity optimization, and scalable programmatic workflows.</p>
             </div>
         </div>
-    </div>
+    </section>
 
-
-    <div id="skills" class="technical">
-        <h1 class="tech_heading"> TECHNICAL SKILLS:</h1>
-        <div class="btn">
-            <div class="phase1">
-                <button class="btns">HTML & CSS</button>
-                <button class="btns">JavaScript</button>
-                <button class="btns">JAVA</button>
-                <button class="btns">Data Structure</button>
-            </div><br>
-            <div class="phase2">
-                <button class="btns">MySQL</button>
-                <button class="btns">Git/Github</button>
-                <button class="btns">Problem SOlving</button>
+    <section id="skills" class="technical">
+        <h1 class="tech_heading">TECHNICAL SKILLS</h1>
+        
+        <div class="orbit-container">
+            <div class="orbit-ring">
+                <div class="orbit-item" style="--item-index: 1;"><i class="fab fa-html5" style="color: #E34F26;"></i></div>
+                <div class="orbit-item" style="--item-index: 2;"><i class="fab fa-css3-alt" style="color: #1572B6;"></i></div>
+                <div class="orbit-item" style="--item-index: 3;"><i class="fab fa-js-square" style="color: #F7DF1E;"></i></div>
+                <div class="orbit-item" style="--item-index: 4;"><i class="fab fa-react" style="color: #61DAFB;"></i></div>
+                <div class="orbit-item" style="--item-index: 5;"><i class="fa-solid fa-code-branch" style="color: #3178C6;"></i></div>
+                <div class="orbit-item" style="--item-index: 6;"><i class="fab fa-node-js" style="color: #339933;"></i></div>
+                <div class="orbit-item" style="--item-index: 7;"><i class="fa-solid fa-server" style="color: #ffffff;"></i></div>
+                <div class="orbit-item" style="--item-index: 8;"><i class="fa-solid fa-database" style="color: #47A248;"></i></div>
+                <div class="orbit-item" style="--item-index: 9;"><i class="fa-solid fa-table" style="color: #00758F;"></i></div>
+                <div class="orbit-item" style="--item-index: 10;"><i class="fab fa-java" style="color: #ED8B00;"></i></div>
+                <div class="orbit-item" style="--item-index: 11;"><i class="fab fa-angular" style="color: #DD0031;"></i></div>
+                <div class="orbit-item" style="--item-index: 12;"><i class="fab fa-github" style="color: #ffffff;"></i></div>
             </div>
-
         </div>
-    </div>
+
+        <div class="skills-legend">
+            <span class="legend-badge"><i class="fab fa-html5" style="color: #E34F26;"></i> HTML5</span>
+            <span class="legend-badge"><i class="fab fa-css3-alt" style="color: #1572B6;"></i> CSS3</span>
+            <span class="legend-badge"><i class="fab fa-js-square" style="color: #F7DF1E;"></i> JavaScript</span>
+            <span class="legend-badge"><i class="fab fa-react" style="color: #61DAFB;"></i> React</span>
+            <span class="legend-badge"><i class="fa-solid fa-code-branch" style="color: #3178C6;"></i> TypeScript</span>
+            <span class="legend-badge"><i class="fab fa-node-js" style="color: #339933;"></i> NodeJS</span>
+            <span class="legend-badge"><i class="fa-solid fa-server" style="color: #ffffff;"></i> ExpressJS</span>
+            <span class="legend-badge"><i class="fa-solid fa-database" style="color: #47A248;"></i> MongoDB</span>
+            <span class="legend-badge"><i class="fa-solid fa-table" style="color: #00758F;"></i> SQL</span>
+            <span class="legend-badge"><i class="fab fa-java" style="color: #ED8B00;"></i> Java</span>
+            <span class="legend-badge"><i class="fab fa-angular" style="color: #DD0031;"></i> Angular</span>
+            <span class="legend-badge"><i class="fab fa-github" style="color: #ffffff;"></i> Git / GitHub</span>
+        </div>
+    </section>
     
-    <div id="projects" class="projects">
+    <section id="projects" class="projects">
         <h1 class="h">MY PROJECTS:</h1>
         <div class="blocks">
             <div class="d-1">
-                <div class="dd-1">
-                    <h1 class="hp">Project-1</h1>
+                <div class="project-img-container">
+                    <img src="image/imageats_screenshot.png" alt="Resume ATS Checker Web Preview" class="project-banner-img">
+                    <span class="project-tag">Project-1</span>
                 </div>
-                <p><strong>Project Completed: Bank Management System 💻</strong><br>
-                    📌 Key Features:
-                    User Signup and Login
-                    Deposit and Withdrawal Functions
-                    Transaction History
-                    Account Type Selection
-                    Backend Integration with MySQL
-                </p>
-                <button class="view-btn"> VIEW PROJECT</button>
+                <div class="project-details">
+                    <p><strong>Resume ATS Checker 📄</strong><br>
+                        📌 Built for Digital Heroes. Dynamic client-side scoring engine with live text tokenization and structural match boundaries.
+                    </p>
+                </div>
+                <div class="project-btn-group">
+                    <a href="https://github.com/priyansh831/Resume_ATS_checker.git" target="_blank" class="view-btn-link">GITHUB REPO</a>
+                    <a href="https://resumeatschecker1.netlify.app" target="_blank" class="view-btn-link live-btn">LIVE LINK</a>
+                </div>
             </div>
 
             <div class="d-2">
-                <div class="dd-2">
-                    <h1 class="hp">Project-2</h1>
+                <div class="project-img-container">
+                    <img src="image/smart_tag_screenshot.png" alt="SmartTag Project Preview" class="project-banner-img">
+                    <span class="project-tag">Project-2</span>
                 </div>
-                <p><strong>My Flappy Bird Game Clone in Java!💻</strong><br>
-                    🛠️ What I used:
-                    Java + Swing for GUI
-                    Game loop using Timer
-                    Bird physics with gravity & jump
-                    Dynamic pipe generation with collision detection
-                    Keyboard input handling (spacebar jump)
-                    Built completely in VS Code
-                </p>
-                <button class="view-btn2"> VIEW PROJECT</button>
+                <div class="project-details">
+                    <p><strong>SmartTag: Privacy Vehicle Comm. 🚗</strong><br>
+                        📌 A MERN stack application utilizing secure QR codes to allow instant, privacy-protected emergency contact with vehicle owners without exposing phone numbers.
+                    </p>
+                </div>
+                <div class="project-btn-group">
+                    <a href="https://github.com/priyansh831/Smart-Tag-Project.git" target="_blank" class="view-btn-link">GITHUB REPO</a>
+                    <a href="https://www.linkedin.com/posts/priyansh-garg-56aba5294_fullstackdeveloper-mernstack-webdevelopment-activity-7464989954230841346-GE3l?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEdeEuIBYjGDHoXjkC8JfA31jkvlUzOc1pk" target="_blank" class="view-btn-link live-btn">
+                        <i class="fab fa-linkedin"></i> VIEW VIDEO
+                    </a>
+                </div>
             </div>
+
             <div class="d-3">
-                <div class="dd-2">
-                    <h1 class="hp">Project-3</h1>
+                <div class="project-img-container">
+                    <img src="image/Analytics.png" alt="Analytics Dashboard Web Preview" class="project-banner-img">
+                    <span class="project-tag">Project-3</span>
                 </div>
-                <button class="view-btn3"> VIEW PROJECT</button>
+                <div class="project-details">
+                    <p><strong>Analytics Dashboard 📊</strong><br>
+                        📌 An interactive frontend data visualization suite. Features responsive grids, chart data transformations, layout metrics, and dynamic UI parameters.
+                    </p>
+                </div>
+                <div class="project-btn-group">
+                    <a href="https://github.com/priyansh831/Analytics-Dashboard.git" target="_blank" class="view-btn-link">GITHUB REPO</a>
+                    <a href="https://analyticdashboard1.netlify.app" target="_blank" class="view-btn-link live-btn">LIVE LINK</a>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
+    <section id="achievements" class="achievements-section">
+        <h1 class="achievements-heading">CERTIFICATIONS & ACHIEVEMENTS</h1>
+        <div class="achievements-grid">
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/internship_certificate.png" alt="3Skill Internship Certificate" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>Internship Completion</h4>
+                    <p><strong>3Skill Training | Web Development</strong></p>
+                    <p class="cert-detail">Successfully completed a two-month professional training internship emphasized on practical project-based learning.</p>
+                </div>
+            </div>
 
-    <div id="contact" class="contact-section">
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/green_bharat_cert.png" alt="Green Bharat Hackathon Participation" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>Hack For Green Bharat</h4>
+                    <p><strong>Unstop | GLA University, Mathura</strong></p>
+                    <p class="cert-detail">Certificate of participation in the Online Round organized by Tech Masters India for Team The Edge case.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/cognizant_cert.jfif" alt="Cognizant Technoverse Hackathon" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>Certificate of Appreciation</h4>
+                    <p><strong>Cognizant Technoverse Hackathon 2026</strong></p>
+                    <p class="cert-detail">In recognition of valuable participation and contributions made in the 2026 edition of the hackathon.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/metacode_cert.jfif" alt="IIT Kharagpur MetaCode 31st Edition" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>Certificate of Participation</h4>
+                    <p><strong>MetaCode | COMPOSIT 31st Edition</strong></p>
+                    <p class="cert-detail">Participated in the competitive event organized by the Society of Metallurgical Engineers at IIT Kharagpur.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/nsut_cert.jfif" alt="InnovateNSUT'26 Hackathon" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>InnovateNSUT'26 (Avinya'26)</h4>
+                    <p><strong>NSUT | Netaji Subhas Univ. of Tech.</strong></p>
+                    <p class="cert-detail">Proudly presented for successfully completing the 24-hour hackathon organized by DevComm.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/glau_viz_cert.jfif" alt="Hack & Viz 2.0 GLA University" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>Hack & Viz 2.0 Hackathon</h4>
+                    <p><strong>GLA University, Mathura</strong></p>
+                    <p class="cert-detail">Successfully competed and presented insights during the 30-hour internal visualization challenge.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="course-certs" class="achievements-section">
+        <h1 class="achievements-heading">COURSE CERTIFICATIONS</h1>
+        <div class="achievements-grid">
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/infosys_js.jfif" alt="Infosys Springboard JavaScript Certificate" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>JavaScript</h4>
+                    <p><strong>Infosys Springboard</strong></p>
+                    <p class="cert-detail">Course completion certificate verified via the Infosys Springboard e-learning engine.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/infosys_html5.jfif" alt="Infosys Springboard HTML5 Certificate" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>HTML5 - The Language</h4>
+                    <p><strong>Infosys Springboard</strong></p>
+                    <p class="cert-detail">Course completion certificate verified via the Infosys Springboard e-learning engine.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/infosys_css3.jfif" alt="Infosys Springboard CSS3 Certificate" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>CSS3</h4>
+                    <p><strong>Infosys Springboard</strong></p>
+                    <p class="cert-detail">Course completion certificate verified via the Infosys Springboard e-learning engine.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/infosys_bootstrap.jfif" alt="Infosys Springboard Bootstrap 4 Certificate" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>Responsive Web Pages using Bootstrap 4</h4>
+                    <p><strong>Infosys Springboard</strong></p>
+                    <p class="cert-detail">Course completion certificate verified via the Infosys Springboard e-learning engine.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/infosys_typescript.jfif" alt="Infosys Springboard TypeScript Certificate" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>TypeScript</h4>
+                    <p><strong>Infosys Springboard</strong></p>
+                    <p class="cert-detail">Course completion certificate verified via the Infosys Springboard e-learning engine.</p>
+                </div>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-image-wrapper">
+                    <img src="image/infosys_angular.jfif" alt="Infosys Springboard Angular Certificate" class="cert-img">
+                </div>
+                <div class="cert-meta">
+                    <h4>Angular</h4>
+                    <p><strong>Infosys Springboard</strong></p>
+                    <p class="cert-detail">Course completion certificate verified via the Infosys Springboard e-learning engine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
         <h1 class="contact-heading">Get In Touch</h1>
         <p class="contact-para">I'm currently looking for new opportunities. Feel free to Connect !!</p>
-
         <div class="form-card">
-            <form action="#" method="POST">
+            <form id="contact-form" action="https://formspree.io/f/xkovodvy" method="POST">
                 <div class="form-group">
                     <label for="name">Name</label>
                     <input type="text" id="name" name="name" required placeholder="Your Name">
                 </div>
-
                 <div class="form-group">
                     <label for="email">Email address</label>
                     <input type="email" id="email" name="email" required placeholder="name@example.com">
                 </div>
-
                 <div class="form-group">
                     <label for="message">Message</label>
                     <textarea id="message" name="message" rows="5" required placeholder="Your message here..."></textarea>
                 </div>
-
                 <button type="submit" class="submit-button">SEND MESSAGE</button>
             </form>
         </div>
-    </div>
+    </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.0.3/tsparticles.bundle.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
