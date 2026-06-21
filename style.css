@@ -8,22 +8,10 @@ body {
     padding: 0;
     background-color: black;
     font-family: sans-serif;
+    overflow-x: hidden;
 }
-/* Fixes the extra space at the top caused by the fixed navbar */
 .divi.top-spacer {
     padding-top: 90px;
-}
-body > * {
-    position: relative;
-    z-index: 1;
-}
-#tsparticles {
-    position: fixed;
-    width: 100%;
-    height: 100%;
-    top: 0;
-    left: 0;
-    z-index: -1;
 }
 
 /* ************************ NAVBAR STYLING ********************** */
@@ -39,14 +27,16 @@ body > * {
     width: 100%;
     top: 0;
     z-index: 10;
+    box-sizing: border-box;
     border-bottom: 1px solid rgba(255, 69, 0, 0.5);
 }
 .navbar ul {
     display: flex;
     margin-left: 0;
+    padding: 0;
 }
 .navbar li {
-    padding-right: 70px;
+    padding-right: 30px;
     font-size: larger;
     list-style: none;
 }
@@ -55,51 +45,40 @@ body > * {
     color: white;
     display: block;
     transition: color 0.3s ease;
+    white-space: nowrap;
 }
 .name {
     color: orangered;
-    margin-left: 30px;
+    margin-left: 10px;
+    white-space: nowrap;
 }
 h2 {
     display: inline-block;
 }
-
-/* Active Link (ScrollSpy) Styling */
 .items a.active {
     color: orangered !important;
     border-bottom: 2px solid orangered;
     padding-bottom: 5px;
     font-weight: bold;
 }
-/* Hover styles */
 .items:hover a {
     text-decoration: none;
     color: orangered;
     font-weight: bold;
-    font-size: 20px;
 }
-.items:hover {
-    color: inherit;
-    font-size: inherit;
-}
-/* ************************ END NAVBAR STYLING ********************** */
-
 
 /* ************************ HERO SECTION STYLING ********************** */
 .image {
     display: block;
-    width: 400px;
+    width: 340px;
     height: auto;
-    margin-left: 20px;
-    margin-top: 60px;
-    border-radius: 200px;
+    margin: 0 auto;
+    border-radius: 50%;
     box-shadow: 10px 10px 15px 1px rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
 }
 .image:hover {
-    width: 450px;
-    height: auto;
-    border-radius: 250px;
-    box-shadow: 10px 10px 15px 1px rgba(255, 255, 255, 0.1);
+    transform: scale(1.05);
 }
 .text1 {
     color: white;
@@ -111,33 +90,32 @@ h2 {
 .divi {
     display: flex;
     justify-content: center;
-    align-items: center; /* Set to center for better vertical alignment */
-    padding: 50px 0;
+    align-items: center;
+    padding: 50px 20px;
     z-index: 5;
+    max-width: 1200px;
+    margin: 0 auto;
+    box-sizing: border-box;
 }
 .div1 {
-    width: 500px;
-}
-.div2 h1.text2 {
-    font-size: 3em;
+    width: 40%;
+    text-align: center;
 }
 .div2 {
-    max-width: 700px;
+    width: 60%;
     margin-left: 40px;
-    margin-top: 40px;
     text-align: left;
-    /* ✅ KEY FIX: Establishes context for absolute positioning */
     position: relative; 
+    padding-bottom: 60px; 
 }
-.div2 p.text2 {
-    font-size: 1.1em;
-    line-height: 1.2;
+.div2 h1.text1 {
+    font-size: 2.8em;
+    margin-bottom: 10px;
 }
 .stron {
-    color: orangered
+    color: orangered;
 }
 
-/* Typing Animation Styles */
 @keyframes blink-caret {
     from, to { border-color: transparent }
     50% { border-color: orangered; }
@@ -147,57 +125,72 @@ h2 {
     color: orangered;
     white-space: nowrap;
     overflow: hidden;
-    margin-left: 20px;
+    margin-left: 10px;
     animation: blink-caret 0.75s step-end infinite;
     min-width: 1ch;
     display: inline-block;
 }
 .hero-text {
     display: inline-block;
-    margin-top: 1px;
     color: white;
+    margin-bottom: 15px;
 }
 .text2 {
-    font-size: 2em;
+    font-size: 1.8em;
     margin: 0;
     display: flex;
     align-items: baseline;
 }
 .text3 {
     color: white;
-    font-size: large;
+    font-size: 1.05em;
+    line-height: 1.6;
 }
 
-/* 🚀 SOCIAL LINKS STYLING (The successful fix for your icons) */
 .social-links {
     display: flex;
-    gap: 15px;
-    /* ✅ KEY FIX: Forces icons to a fixed position relative to .div2 */
+    gap: 20px;
     position: absolute; 
-    bottom: -60px; /* Adjust this value if needed */
+    bottom: 0; 
     left: 0;
+    align-items: center;
 }
-
 .social-links a {
     display: inline-block;
     text-decoration: none;
 }
-
 .social-links a i {
     font-size: 30px;
-    color: #ffffff; /* White color for visibility */
+    color: #ffffff;
     transition: color 0.3s ease, transform 0.2s ease;
 }
-
-/* Hover effect */
 .social-links a:hover i {
-    color: orangered; /* Accent color on hover */
+    color: orangered;
     transform: scale(1.1);
 }
-/* ************************ END HERO SECTION STYLING ********************** */
 
+/* Custom LeetCode Profile Icon Integration */
+.social-links a.leetcode-link i {
+    font-size: 22px; 
+    background: #262626;
+    color: #FFA116; /* Authentic official LeetCode Orange Brand Color */
+    padding: 6px 8px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 161, 22, 0.2);
+    transition: all 0.3s ease;
+}
+.social-links a.leetcode-link:hover i {
+    color: #ffffff;
+    background: #FFA116; 
+    border-color: #FFA116;
+    box-shadow: 0 0 12px #FFA116;
+    transform: scale(1.1);
+}
 
 /* ************************ SERVICES STYLING ********************** */
+.services {
+    padding-top: 60px;
+}
 .heading {
     text-align: center;
     color: orangered;
@@ -207,84 +200,171 @@ h2 {
 .block {
     display: flex;
     justify-content: center;
+    flex-wrap: wrap;
     gap: 30px;
     padding: 20px;
     margin-top: 50px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
 }
 .block1, .block2, .block3 {
-    height: 300px;
-    width: 350px;
+    min-height: 320px;
+    width: 340px;
     background-color: #1a1a1a;
     color: white;
     padding: 30px;
     border-radius: 8px;
     text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     transition: all 0.3s ease;
+    border: 1px solid rgba(255, 69, 0, 0.1);
 }
 .block1:hover, .block2:hover, .block3:hover {
-    height: 320px;
-    width: 360px;
-    box-shadow: 0 0 15px 1px orangered;
-    transform: translateY(-5px);
+    box-shadow: 0 0 20px 2px orangered;
+    transform: translateY(-8px);
+    border-color: orangered;
 }
 .block1 i, .block2 i, .block3 i {
-    font-size: 3em;
-    color: orangered;
+    font-size: 2.8em;
     margin-bottom: 15px;
     display: block;
 }
+
+/* Original Authentic Brand Colors for Icons */
+.block1 i.icon-frontend {
+    color: #38bdf8; /* React/Frontend Dynamic Light Blue */
+}
+.block2 i.icon-backend {
+    color: #4ade80; /* Node/MongoDB Database Node Green */
+}
+.block3 i.icon-logic {
+    color: #818cf8; /* Complex Logic Indigo/Violet */
+}
+
 .block1 h3, .block2 h3, .block3 h3 {
     color: orangered;
-    font-size: 1.5em;
+    font-size: 1.35em;
     margin-top: 0;
+    margin-bottom: 15px;
 }
-/* ************************ END SERVICES STYLING ********************** */
+.block p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #cccccc;
+    margin: 0;
+}
+.block p strong {
+    color: white;
+}
 
-
-/* ************************ TECHNICAL SKILLS STYLING (FIXED) ********************** */
+/* ************************ 3D CIRCULAR ORBIT SKILLS STYLING ********************** */
 .technical {
     margin-top: 100px;
+    padding-bottom: 50px;
     text-align: center;
+    overflow: hidden;
 }
 .tech_heading {
     display: flex;
     justify-content: center;
     color: orangered;
     font-size: 2.5em;
+    margin-bottom: 60px; 
 }
-
-/* CORRECTED STYLES FOR BUTTONS */
-.btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+.orbit-container {
     width: 100%;
-    margin-bottom: 100px;
-}
-.phase1, .phase2 {
+    height: 360px;
     display: flex;
     justify-content: center;
-    margin: 5px 0;
+    align-items: center;
+    position: relative;
+    perspective: 1200px; 
 }
-.btns {
-    width: 170px;
-    height: 50px;
-    border-radius: 70px;
-    background-color: orangered;
-    color: white;
-    font-weight: 400;
-    font-size: large;
-    margin: 5px;
-    border: none;
+.orbit-ring {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotateOrbit 28s linear infinite;
+}
+.orbit-ring:hover {
+    animation-play-state: paused;
+}
+.orbit-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80px;
+    height: 80px;
+    background-color: #111111;
+    border: 2px solid rgba(255, 69, 0, 0.3);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
     cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    transform: rotateY(calc((var(--item-index) - 1) * 30deg)) translateZ(280px);
 }
-.btns:hover {
-    width: 175px;
-    height: 52px;
-    background-color: rgb(208, 95, 54);
+.orbit-item i {
+    animation: counteractRotation 28s linear infinite;
+    font-size: 2.2em;
 }
-/* ************************ END TECHNICAL SKILLS STYLING ********************** */
+.orbit-ring:hover .orbit-item i {
+    animation-play-state: paused;
+}
+.orbit-item:hover {
+    border-color: orangered;
+    box-shadow: 0 0 22px 3px orangered;
+    background-color: #1a1a1a;
+    transform: rotateY(calc((var(--item-index) - 1) * 30deg)) translateZ(310px) scale(1.15);
+}
 
+@keyframes rotateOrbit {
+    from { transform: rotateX(-7deg) rotateY(0deg); }
+    to { transform: rotateX(-7deg) rotateY(360deg); }
+}
+@keyframes counteractRotation {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-360deg); }
+}
+
+.skills-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 950px;
+    margin: 50px auto 0 auto;
+    padding: 0 20px;
+}
+.legend-badge {
+    background-color: #161616;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.95em;
+    font-weight: bold;
+    border: 1px solid #262626;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+.legend-badge i {
+    font-size: 1.2em;
+}
+.legend-badge:hover {
+    border-color: orangered;
+    background-color: #1f1f1f;
+    transform: translateY(-2px);
+}
 
 /* ************************ PROJECTS STYLING ********************** */
 .h {
@@ -292,75 +372,191 @@ h2 {
     justify-content: center;
     color: orangered;
     font-size: 2.5em;
+    margin-bottom: 40px;
 }
 .blocks {
     display: flex;
     justify-content: center;
-    margin-top: 100px;
-    margin-bottom: 200px;
-    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 50px;
+    margin-bottom: 100px;
+    gap: 30px;
+    padding: 0 20px;
 }
 .d-1, .d-2, .d-3 {
     width: 350px;
-    height: 400px;
-    background-color: rgba(128, 128, 128, 0.337);
+    height: 440px;
+    background-color: rgba(128, 128, 128, 0.15);
+    border: 1px solid #262626;
     color: white;
     transition: all 0.3s ease;
-    padding: 15px;
+    padding: 0; 
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden; 
+    border-radius: 8px;
 }
 .d-1:hover, .d-2:hover, .d-3:hover {
-    width: 370px;
-    height: 410px;
     box-shadow: 0 0 15px 1px orangered;
-}
-.hp {
-    display: flex;
-    justify-content: center;
-    color: black;
-    font-size: 2.5em;
-    margin-top: 0;
-}
-.dd-1, .dd-2 {
-    width: 100%;
-    height: 150px;
-    background-color: white;
-    margin-top: 0;
-}
-.d-2 {
-    color: white;
+    transform: translateY(-5px);
+    border-color: orangered;
 }
 .d-1 p, .d-2 p, .d-3 p {
-    padding: 2px;
+    padding: 0 15px; 
+    margin: 8px 0;
+    font-size: 0.95em;
+    line-height: 1.5;
 }
-.view-btn, .view-btn2, .view-btn3 {
-    width: 300px;
-    height: 50px;
-    border-radius: 100px;
-    margin-top: 34px;
-    margin-left: 20px;
-    background-color: orangered;
-    font-size: large;
+.project-img-container {
+    width: 100%;
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    background-color: #000;
+}
+.project-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.d-1:hover .project-banner-img,
+.d-2:hover .project-banner-img,
+.d-3:hover .project-banner-img {
+    transform: scale(1.06);
+}
+.project-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: rgba(255, 69, 0, 0.85); 
     color: white;
-    border: none;
+    padding: 4px 10px;
+    font-size: 0.8em;
+    font-weight: bold;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+.project-details {
+    padding: 5px 0;
+    flex-grow: 1;
+}
+.project-btn-group {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    padding: 0 15px 15px 15px; 
+    box-sizing: border-box;
+}
+.view-btn-link {
+    flex: 1;
+    height: 42px;
+    border-radius: 100px;
+    background-color: transparent;
+    border: 1px solid orangered;
+    color: white;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.3s ease;
     cursor: pointer;
 }
-.view-btn2 {
-    margin-top: 15px;
+.view-btn-link:hover {
+    background-color: rgba(255, 69, 0, 0.15);
+    color: orangered;
 }
-.view-btn3 {
-    margin-top: 176px;
+.view-btn-link.live-btn {
+    background-color: orangered;
+    color: white;
+    border: none;
 }
-.view-btn:hover, .view-btn2:hover, .view-btn3:hover {
+.view-btn-link.live-btn:hover {
     background-color: rgb(231, 85, 32);
 }
-/* ************************ END PROJECTS STYLING ********************** */
 
+/* ************************ CERTIFICATES & GRIDS STYLING ********************** */
+.achievements-section {
+    padding-top: 80px;
+    padding-bottom: 50px;
+    text-align: center;
+}
+.achievements-heading {
+    display: flex;
+    justify-content: center;
+    color: orangered;
+    font-size: 2.5em;
+    margin-bottom: 50px;
+}
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.cert-item {
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 69, 0, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    box-sizing: border-box;
+}
+.cert-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(255, 69, 0, 0.25);
+    border-color: rgba(255, 69, 0, 0.9);
+}
+.cert-image-wrapper {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    background-color: #000;
+}
+.cert-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+.cert-item:hover .cert-img {
+    transform: scale(1.03);
+}
+.cert-meta h4 {
+    color: orangered;
+    font-size: 1.2em;
+    margin: 0 0 10px 0;
+}
+.cert-meta p {
+    color: white;
+    margin: 5px 0;
+    font-size: 0.95em;
+}
+.cert-meta .cert-detail {
+    color: #b3b3b3;
+    font-size: 0.85em;
+    line-height: 1.5;
+    margin-top: 10px;
+    font-weight: 300;
+}
 
 /* ************************ CONTACT STYLING ********************** */
 .contact-section {
     padding-top: 50px;
-    padding-bottom: 50px;
+    padding-bottom: 80px;
     text-align: center;
 }
 .contact-heading {
@@ -374,15 +570,17 @@ h2 {
     color: white;
     margin-bottom: 40px;
     font-size: 1.1em;
-    margin-left: 10px;
+    padding: 0 20px;
 }
 .form-card {
-    background-color: #242424;
+    background-color: #161616;
     padding: 40px;
     border-radius: 10px;
     max-width: 600px;
     margin: 0 auto;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    border: 1px solid #262626;
+    box-sizing: border-box;
 }
 .form-group {
     margin-bottom: 20px;
@@ -399,9 +597,9 @@ h2 {
 .form-card textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #444;
+    border: 1px solid #333;
     border-radius: 5px;
-    background-color: #1a1a1a;
+    background-color: #0b0b0b;
     color: white;
     font-size: 1em;
     box-sizing: border-box;
@@ -428,4 +626,89 @@ h2 {
 .submit-button:hover {
     background-color: #e63900;
 }
-/* ************************ END CONTACT STYLING ********************** */
+
+/* ************************ MEDIA QUERIES FOR MOBILE FLEXIBILITY ********************** */
+
+/* Tablet Screens (Max 992px) */
+@media screen and (max-width: 992px) {
+    .divi {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 40px;
+    }
+    .div1, .div2 {
+        width: 100%;
+        margin-left: 0;
+    }
+    .div2 {
+        text-align: center;
+        margin-top: 30px;
+    }
+    .text2 {
+        justify-content: center;
+    }
+    .social-links {
+        position: relative;
+        justify-content: center;
+        margin-top: 20px;
+        bottom: auto;
+    }
+}
+
+/* Smartphone Mobile Screens (Max 768px) */
+@media screen and (max-width: 768px) {
+    .navbar {
+        height: auto;
+        padding: 10px 15px;
+        flex-direction: column;
+        position: relative; 
+    }
+    .divi.top-spacer {
+        padding-top: 20px;
+    }
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+    }
+    .navbar li {
+        padding-right: 15px;
+        padding-left: 15px;
+        font-size: 0.95em;
+    }
+    .name {
+        margin-left: 0;
+        font-size: 1.5em;
+    }
+    .image {
+        width: 240px;
+    }
+    .div2 h1.text1 {
+        font-size: 2em;
+    }
+    .text3 {
+        font-size: 0.95em;
+    }
+    .text3 br {
+        display: none; 
+    }
+    
+    .orbit-container {
+        display: none;
+    }
+    .tech_heading, .heading, .h, .achievements-heading, .contact-heading {
+        font-size: 1.8em;
+        margin-bottom: 30px;
+    }
+    .skills-legend {
+        margin-top: 10px;
+    }
+    .form-card {
+        padding: 20px;
+    }
+    .block1, .block2, .block3, .d-1, .d-2, .d-3 {
+        width: 100%; 
+        max-width: 360px;
+    }
+}
